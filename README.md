@@ -57,7 +57,8 @@ the three kernels is in [docs/usage.md](docs/usage.md); how it works and what it
   length), then one row per `inode|mount|sb mark` (`Mask`, `IgnoredMask`, `Path`, `Object` = inode/mnt_id, device,
   fs type, `Detail` = mark flags) and per `notification|access event` (`Object` = event type `PATH`/`PATH_PERM`/
   `FID`..., `Detail` = PID that caused it and, for permission events, state, response and the listener's fd).
-- `Marks`: `Object Inode/MntID Device FsType Path Group GroupAddr WD Mask Holders`; `Holders` is `pid:fd,...` or `-`.
+- `Marks`: `Object Inode/MntID Device FsType Path Group GroupAddr WD Mask IgnoredMask Holders`; `Holders` is
+  `pid:fd,...` or `-`.
 
 ## Validation
 
@@ -75,8 +76,12 @@ compare the plugins with that truth:
   PID that caused each, and `Marks` agreeing with both plugins plus the one group no task holds.
 - `tests/test_lib.py`: rebuilds every fdinfo line of the three serial logs from its numbers (format, handle encoding
   per filesystem and per kernel), device encodings against `stat`, masks, flags and the list walk. No sample needed.
-- `tests/sabotage.py`: plants defects in the plugin one at a time and requires the memory tests to fail on each
-  (or the plugin output to be unchanged on that kernel); `tests/run_mutmut.sh`: mutation testing of `fsnotify_lib`.
+- `tests/sabotage.py`: plants 19 defects in the plugin one at a time and requires the memory tests to fail on each
+  (or the plugin output to be unchanged on that kernel). On 6.1: 16 caught, 3 equivalent there; the two 6.12-only
+  branches (connector layout, file-handle API) are caught on 6.12; the 8-bit major/minor split changes nothing on
+  these small device numbers and is caught by `test_lib.py`. `tests/run_mutmut.sh` (mutation testing of
+  `fsnotify_lib`): 202 killed, 2 timeouts (endless-loop mutants of the list walk), 1 survivor that is equivalent
+  (`out |=` to `out =` where `out` is still 0). Logs in the v1.0.0 release notes.
 
 ```
 sample/fetch.sh                      # release samples + ISFs into sample/work*, sha256 checked

@@ -208,3 +208,5 @@ def test_mount_and_sb_marks_in_marks(marks):
     rows = {r["Object"]: r for r in marks if r["Object"] in ("mount", "sb")}
     assert rows["mount"]["Inode/MntID"] == int(mnt[1]) and rows["mount"]["Path"] == "/mnt/data"
     assert rows["sb"]["Device"] == rows["mount"]["Device"] == mnt[3] and rows["sb"]["FsType"] == "tmpfs"
+    quiet = [r for r in marks if r["Path"] == "/mnt/data/quiet.log"]
+    assert [(r["Mask"], r["IgnoredMask"]) for r in quiet] == [("-", "FAN_OPEN")]

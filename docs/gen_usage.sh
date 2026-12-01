@@ -40,9 +40,9 @@ run() {  # dir elf args...
     run "$d" "$elf" linux.fsnotify.Fanotify --fdinfo
     echo; echo "### Reverse view from the superblocks (\`linux.fsnotify.Marks\`), inotifywait's /etc tree left out"
     echo; echo '```'
-    echo "\$ vol -p plugins -s isf -f $elf linux.fsnotify.Marks | grep -v inotifywait-pid"
+    echo "\$ vol -p plugins -s isf -f $elf linux.fsnotify.Marks   # rows held by inotifywait left out"
     (cd "$d" && "$VOL" -q -p "$ROOT/plugins" -s isf -f "$elf" linux.fsnotify.Marks 2>/dev/null) | sed '/^Volatility 3 Framework/d;/^$/d' \
-      | awk -F'\t' -v w="$(grep -m1 'comm=inotifywait' "$log" | grep -oE 'pid=[0-9]+' | cut -d= -f2):3" '$10 != w' | column -t -s $'\t'
+      | awk -F'\t' -v w="$(grep -m1 'comm=inotifywait' "$log" | grep -oE 'pid=[0-9]+' | cut -d= -f2):3" '$11 != w' | column -t -s $'\t'
     echo '```'
     first=0
   done

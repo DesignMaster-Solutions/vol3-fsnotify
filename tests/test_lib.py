@@ -199,3 +199,19 @@ def test_parse_fdinfo():
     text = ["pos:\t0\n", "flags:\t02004000\n", "inotify wd:1 ino:2 sdev:3 mask:4 ignored_mask:0 \r\n",
             "fanotify flags:0 event-flags:0\n"]
     assert L.parse_fdinfo(text) == ["inotify wd:1 ino:2 sdev:3 mask:4 ignored_mask:0 ", "fanotify flags:0 event-flags:0"]
+
+
+def test_mutation_survivors_of_the_first_run():
+    """Cases added after tests/run_mutmut.sh found them uncovered (2026-12-01)."""
+    assert L.fan_class(0x5) == "FAN_CLASS_CONTENT" and L.fan_class(0xd) == "class 0xc"
+    big = 0x8000_0000_0000_0001
+    assert L.file_handle("", big, 0xffffffff, True) == (0x81, struct.pack("<QI", big, 0xffffffff))
+    assert L.file_handle("", 0xffffffff, 0x80000000, False) == (1, bytes.fromhex("ffffffff00000080"))
+    with pytest.raises(NotImplementedError, match="xfs_export_ops"):
+        L.file_handle("xfs_export_ops", 1, 1, False)
+    with pytest.raises(L.WalkError, match="0x1 does not return"):
+        list(L.walk_list(1, 10, {10: 20, 20: 10}.get, limit=100))
+    assert L.fanotify_fdinfo(L.OBJ_INODE, 0, 1, 0) == "fanotify ino:0 sdev:0 mflags:0 mask:1 ignored_mask:0 "
+    assert L.fanotify_fdinfo(L.OBJ_VFSMOUNT, 0, 1, 0) == "fanotify mnt_id:0 mflags:0 mask:1 ignored_mask:0"
+    assert L.fanotify_fdinfo(L.OBJ_SB, 0, 1, 0) == "fanotify sdev:0 mflags:0 mask:1 ignored_mask:0"
+    assert L.parse_fdinfo(["inotify X\n"]) == ["inotify X"]

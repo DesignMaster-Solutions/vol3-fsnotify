@@ -532,6 +532,7 @@ class Marks(interfaces.plugins.PluginInterface):
                     yield 0, (kind, info.get("ino", info.get("mnt_id", 0)), L.dev_text(info.get("sdev", 0)),
                               info.get("fstype", ""), info.get("path", ""), gk, f"{m['group']:#x}",
                               r.wd(addr) if gk == "inotify" else renderers.NotApplicableValue(), mask,
+                              L.fanotify_mask_names(m["ignore_mask"]) if m["ignore_mask"] else "-",
                               ",".join(owners.get(m["group"], [])) or "-")
             except (exceptions.InvalidAddressException, L.WalkError) as e:
                 vollog.info(f"{kind} {obj:#x}: {e}")
@@ -539,4 +540,4 @@ class Marks(interfaces.plugins.PluginInterface):
     def run(self):
         return renderers.TreeGrid([("Object", str), ("Inode/MntID", int), ("Device", str), ("FsType", str),
                                    ("Path", str), ("Group", str), ("GroupAddr", str), ("WD", int), ("Mask", str),
-                                   ("Holders", str)], self._generator())
+                                   ("IgnoredMask", str), ("Holders", str)], self._generator())

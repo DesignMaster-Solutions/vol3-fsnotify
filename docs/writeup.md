@@ -103,7 +103,8 @@ notification events carry the PID of the writer and of the first opener; `Marks`
 task-based plugins find, plus the in-flight group. `tests/sabotage.py` plants defects one at a time (layout of the
 connector, file-handle encoding and API version, mask and flag derivation, wd offset, device, list walk, path walk
 across mounts, event names, PIDs, the access list, the superblock walk) and requires the tests to fail on each;
-`tests/run_mutmut.sh` mutates `fsnotify_lib`. Both logs are in the release notes.
+`tests/run_mutmut.sh` mutates `fsnotify_lib` (202 killed, 2 timeouts, 1 equivalent survivor). Both logs are in
+the release notes.
 
 ## Limits
 
