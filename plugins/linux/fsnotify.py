@@ -235,18 +235,38 @@ class Reader:
         try:
             first = int(anon(inode, "i_dentry").first)
             if first:
-                d_alias = anon_offset(self.vmlinux.get_type("dentry"), "d_alias")
-                dentry = self.obj("dentry", first - d_alias)
+                dt = self.vmlinux.get_type("dentry")
+                d_u = self.vmlinux.get_type(dt.vol.members["d_u"][1].vol.type_name.split(constants.BANG)[-1])
+                d_alias = dt.relative_child_offset("d_u") + d_u.relative_child_offset("d_alias")
                 mnts = self.sb_mounts(inode.i_sb.dereference())
                 if mnts:
-                    mnt = self.obj("mount", mnts[0])
-                    path = linux.LinuxUtilities.do_get_path(self.root[0], self.root[1], dentry, mnt.mnt) or ""
-                else:
-                    path = dentry.path() if hasattr(dentry, "path") else ""
+                    path = self.dentry_path(first - d_alias, mnts[0])
+                    if int(inode.i_nlink) == 0:
+                        path += " (deleted)"
         except (exceptions.InvalidAddressException, L.WalkError, AttributeError) as e:
-            vollog.debug(f"inode {addr:#x}: {e}")
+            vollog.info(f"inode {addr:#x}: {e}")
         self._paths[addr] = path.strip()
         return self._paths[addr]
+
+    def dentry_path(self, dentry: int, mount: int) -> str:
+        """prepend_path() from addresses: names up to the mount root, then on through the parent mounts.
+        (LinuxUtilities.do_get_path wants a dentry pointer object; an inode mark only gives an address.)"""
+        parts: List[str] = []
+        seen = set()
+        mnt = self.obj("mount", mount)
+        while dentry not in seen and len(seen) < 4096:
+            seen.add(dentry)
+            de = self.obj("dentry", dentry)
+            parent = int(de.d_parent)
+            if dentry == int(mnt.mnt.mnt_root) or dentry == parent:
+                up = int(mnt.mnt_parent)
+                if not up or up == mnt.vol.offset:
+                    break  # the global root
+                dentry, mnt = int(mnt.mnt_mountpoint), self.obj("mount", up)
+                continue
+            parts.append(de.d_name.name_as_str())
+            dentry = parent
+        return "/" + "/".join(reversed(parts))
 
     # ---- fdinfo ----------------------------------------------------------------------------------------------
     def fhandle(self, m: Dict) -> Optional[Tuple[int, bytes]]:
@@ -292,7 +312,7 @@ class Reader:
         out = []
         for addr in self.event_list(group.notification_list):
             if addr == int(group.overflow_event or 0):
-                out.append({"mask": L.IN_FLAGS and 0x4000, "wd": -1, "cookie": 0, "name": ""})
+                out.append({"mask": 0x4000, "wd": -1, "cookie": 0, "name": ""})  # IN_Q_OVERFLOW
                 continue
             e = self.obj("inotify_event_info", addr)
             n = int(e.name_len)
@@ -304,7 +324,8 @@ class Reader:
     def pid_nr(self, pid_ptr: int) -> int:
         if not pid_ptr:
             return 0
-        return int(self.obj("pid", pid_ptr).numbers[0].nr)
+        numbers = self.vmlinux.get_type("pid").relative_child_offset("numbers")  # upid numbers[] (flexible array)
+        return int(self.obj("upid", pid_ptr + numbers).nr)
 
     def fanotify_event(self, addr: int, queue: str) -> Dict:
         e = self.obj("fanotify_event", addr)
@@ -317,7 +338,7 @@ class Reader:
             try:
                 vfsmnt = p.mnt.dereference()
                 out["path"] = (linux.LinuxUtilities.do_get_path(self.root[0], self.root[1],
-                                                                p.dentry.dereference(), vfsmnt) or "").strip()
+                                                                p.dentry, vfsmnt) or "").strip()
             except exceptions.InvalidAddressException:
                 pass
             if etype == "PATH_PERM":
@@ -471,7 +492,8 @@ class Fanotify(interfaces.plugins.PluginInterface):
                 for e in r.fanotify_events(group):
                     detail = f"pid={e['pid']}"
                     if e["type"] == "PATH_PERM":
-                        detail += f" state={e['state']} response={e['response']} fd={e['fd']}"
+                        detail += (f" state={L.PERM_STATES.get(e['state'], e['state'])}"
+                                   f" response={L.FAN_RESPONSES.get(e['response'] & 3, e['response'])} fd={e['fd']}")
                     yield 1, base + (f"{e['queue']} event", L.fanotify_mask_names(e["mask"]), "-", e["path"],
                                      e["type"], detail)
             except (exceptions.InvalidAddressException, L.WalkError) as e:

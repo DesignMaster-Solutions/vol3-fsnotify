@@ -54,6 +54,9 @@ FAN_MARK_IGNORED_SURV_MODIFY, FAN_MARK_EVICTABLE, FAN_MARK_IGNORE = 0x40, 0x200,
 # 6.12 adds FAN_REPORT_FD_ERROR (0x2000), which older kernels refuse at fanotify_init(), so one mask fits all three.
 FANOTIFY_INIT_FLAGS = 0x00003fbf
 FAN_PERM_EVENTS = 0x00070000
+# fanotify_perm_event.state (fs/notify/fanotify/fanotify.h) and .response (FAN_ALLOW/FAN_DENY, 0 = not answered)
+PERM_STATES = {0: "init", 1: "reported", 2: "answered", 3: "canceled"}
+FAN_RESPONSES = {0: "none", 1: "FAN_ALLOW", 2: "FAN_DENY"}
 
 # fsnotify_mark_connector.type (enum fsnotify_obj_type; the plugin reads the values from the ISF)
 OBJ_INODE, OBJ_VFSMOUNT, OBJ_SB = 0, 1, 2

@@ -89,7 +89,8 @@ static void files(void) {
     idle();
 }
 
-/* A second inotify instance on the same directory (two marks on one connector), which drains its queue. */
+/* A second inotify instance on the same directory (two marks on one connector). It starts after the events of
+ * fsn-files, so its queue is empty at dump time (the TRUTH tag "drained" predates this comment). */
 static void second(void) {
     int fd = inotify_init1(IN_CLOEXEC);
     if (fd < 0) die("inotify_init1");
