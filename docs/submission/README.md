@@ -1,6 +1,7 @@
 # Submission package: Volatility Plugin Contest 2026
 
-Status: READY, NOT SENT. Sending is for the author (Alan De Bortolo), through the Impressora, with his OK.
+Status: SENT on 2026-12-01 by the Impressora (R888) to contest@volatilityfoundation.org (Spark 127077), after
+checking 39 tests per kernel, the mutation run, tag v1.0.0 (28733e7) and CI. Do not send again.
 
 Rules: https://volatilityfoundation.org/volatility-plugin-contest/ (deadline 31 December 2026; earlier submissions
 are preferred when entries are similar). Several submissions by the same author are accepted as separate entries;
