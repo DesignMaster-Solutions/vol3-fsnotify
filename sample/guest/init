@@ -1,0 +1,54 @@
+#!/bin/sh
+# PID 1 of the sample guest: build a known population of inotify watches and fanotify marks, print the truth
+# (what each process asked for, /proc/<pid>/fdinfo of every inotify/fanotify fd, inode numbers, mounts), then idle.
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null
+exec > /dev/console 2>&1
+echo "GUEST_BOOTED $(uname -r)"
+
+mkdir -p /srv/watched /srv/inflight /mnt/data
+for f in once notes removed; do echo "$f" > /srv/watched/$f; done
+echo "soon gone" > /srv/doomed
+mount -t tmpfs -o size=4m data /mnt/data
+for f in app.log quiet.log guarded held; do echo "$f" > /mnt/data/$f; done
+
+B=/usr/local/bin
+$B/fsn-files & sleep 2
+$B/fsn-second & sleep 2
+$B/fsn-inflight & sleep 2
+inotifywait -q -m -r -e modify,create,delete,move /etc > /dev/null & sleep 3
+$B/fsn-fanotify & sleep 2
+$B/fsn-guard & sleep 2
+# The guard answers ALLOW to this open...
+$B/fsn-opener /mnt/data/guarded & sleep 2
+# ...holds this one (read, not answered: access_list)...
+$B/fsn-opener /mnt/data/held & sleep 2
+# ...and never gets to read this one (notification_list) while it holds the previous.
+$B/fsn-opener /mnt/data/guarded & sleep 2
+
+ps -o pid,ppid,user,stat,comm,args
+for d in /proc/[0-9]*; do
+  p=${d#/proc/}
+  for l in $d/fd/*; do
+    t=$(readlink "$l" 2>/dev/null) || continue
+    case "$t" in
+      anon_inode:inotify|anon_inode:\[fanotify\])
+        fd=${l##*/}
+        echo "TRUTH fd pid=$p comm=$(cat $d/comm) fd=$fd link=$t"
+        sed "s/^/TRUTH fdinfo pid=$p fd=$fd /" $d/fdinfo/$fd
+        echo "TRUTH fdinfoend pid=$p fd=$fd";;
+    esac
+  done
+done
+for p in /etc/passwd /etc /srv/watched /srv/watched/once /srv/watched/notes /srv/watched/removed /srv/inflight \
+         /proc/sys/kernel/hostname /mnt/data /mnt/data/app.log /mnt/data/quiet.log /mnt/data/guarded /mnt/data/held; do
+  stat -c "TRUTH stat ino=%i dev=%D path=%n" "$p"
+done
+find /etc -type d | while read d; do stat -c "TRUTH etcdir ino=%i dev=%D path=%n" "$d"; done
+sed 's/^/TRUTH mountinfo /' /proc/self/mountinfo
+for d in /proc/[0-9]*; do
+  case "$(cat $d/comm 2>/dev/null)" in fsn-opener) echo "TRUTH state pid=${d#/proc/} $(grep State $d/status | tr -s '\t ' ' ')";; esac
+done
+echo "GUEST_READY_FOR_DUMP"
+while true; do sleep 3600; done

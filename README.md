@@ -4,7 +4,9 @@ Volatility 3 plugins that recover **inotify and fanotify watches** from a Linux 
 which process is watching which file or directory, for which events, and with which permission
 hooks. Entry to the 2026 Volatility Plugin Contest (separate from our io_uring, cBPF and keyring entries).
 
-Status: scope only. Nothing below is implemented yet; this README changes as each piece lands with a test.
+Status: work in progress. Landed: the memory samples (sample/, Debian 5.10.223, 6.1.190 and 6.12.115) and the
+`--fdinfo` mode of `Inotify` and `Fanotify`, which reproduces `/proc/<pid>/fdinfo/<fd>` line for line on all three
+(tests/test_fdinfo.py). Everything else below is still planned; this README changes as each piece lands with a test.
 
 ## Why
 Watches are invisible on disk and in `ps`. In memory they answer questions an investigator asks:

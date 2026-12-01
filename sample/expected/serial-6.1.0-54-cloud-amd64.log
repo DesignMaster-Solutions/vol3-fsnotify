@@ -1,0 +1,215 @@
+GUEST_BOOTED 6.1.0-54-cloud-amd64
+TRUTH watch role=fsn-files pid=84 fd=3 wd=1 mask=e ino=183 dev=2 path=/etc/passwd
+TRUTH watch role=fsn-files pid=84 fd=3 wd=2 mask=50003c0 ino=21e dev=2 path=/srv/watched
+TRUTH watch role=fsn-files pid=84 fd=3 wd=3 mask=80000021 ino=221 dev=2 path=/srv/watched/once
+TRUTH watch role=fsn-files pid=84 fd=3 wd=4 mask=2 ino=222 dev=2 path=/srv/watched/notes
+TRUTH watch role=fsn-files pid=84 fd=3 wd=4 mask=20000004 ino=222 dev=2 path=/srv/watched/notes
+TRUTH watch role=fsn-files pid=84 fd=3 wd=5 mask=402 ino=223 dev=2 path=/srv/watched/removed
+TRUTH rmwatch role=fsn-files fd=3 wd=5
+TRUTH watch role=fsn-files pid=84 fd=3 wd=6 mask=404 ino=224 dev=2 path=/srv/doomed
+TRUTH unlinked role=fsn-files fd=3 wd=6 path=/srv/doomed
+TRUTH watch role=fsn-files pid=84 fd=3 wd=7 mask=22 ino=27df dev=14 path=/proc/sys/kernel/hostname
+TRUTH queued role=fsn-files fd=3 actions=create,rename,delete,modify
+TRUTH watch role=fsn-second pid=86 fd=3 wd=1 mask=fff ino=21e dev=2 path=/srv/watched
+TRUTH watch role=fsn-second pid=86 fd=3 wd=2 mask=300 ino=178 dev=2 path=/etc
+TRUTH drained role=fsn-second fd=3
+TRUTH watch role=fsn-inflight pid=88 fd=5 wd=1 mask=308 ino=21f dev=2 path=/srv/inflight
+TRUTH inflight role=fsn-inflight pid=88 closed_fd=5
+TRUTH fangroup role=fsn-fanotify pid=92 fd=3 class=notif
+TRUTH fanmark role=fsn-fanotify pid=92 fd=3 flags=10 mask=28 ino=1 dev=16 path=/mnt/data
+TRUTH fanmark role=fsn-fanotify pid=92 fd=3 flags=100 mask=2 ino=1 dev=16 path=/mnt/data
+TRUTH fanmark role=fsn-fanotify pid=92 fd=3 flags=60 mask=20 ino=3 dev=16 path=/mnt/data/quiet.log
+TRUTH queued role=fsn-fanotify fd=3 actions=write:/mnt/data/app.log,write:/mnt/data/quiet.log
+TRUTH fangroup role=fsn-guard pid=94 fd=3 class=content
+TRUTH fanmark role=fsn-guard pid=94 fd=3 flags=0 mask=10000 ino=4 dev=16 path=/mnt/data/guarded
+TRUTH fanmark role=fsn-guard pid=94 fd=3 flags=0 mask=10000 ino=5 dev=16 path=/mnt/data/held
+TRUTH opening role=fsn-opener pid=96 path=/mnt/data/guarded
+TRUTH permevent role=fsn-guard fd=3 event_fd=4 pid=96 mask=10000 path=/mnt/data/guarded answer=allow
+TRUTH opened role=fsn-opener pid=96 path=/mnt/data/guarded fd=3
+TRUTH opening role=fsn-opener pid=98 path=/mnt/data/held
+TRUTH permevent role=fsn-guard fd=3 event_fd=4 pid=98 mask=10000 path=/mnt/data/held answer=held
+TRUTH opening role=fsn-opener pid=100 path=/mnt/data/guarded
+PID   PPID  USER     STAT COMMAND          COMMAND
+    1     0 root     S    init             {init} /bin/sh /init
+    2     0 root     SW   kthreadd         [kthreadd]
+    3     2 root     IW<  rcu_gp           [rcu_gp]
+    4     2 root     IW<  rcu_par_gp       [rcu_par_gp]
+    5     2 root     IW<  slub_flushwq     [slub_flushwq]
+    6     2 root     IW<  netns            [netns]
+    7     2 root     IW   kworker/0:0-rcu  [kworker/0:0-rcu]
+    8     2 root     IW<  kworker/0:0H-ev  [kworker/0:0H-ev]
+    9     2 root     IW   kworker/u2:0-ev  [kworker/u2:0-ev]
+   10     2 root     IW<  mm_percpu_wq     [mm_percpu_wq]
+   11     2 root     IW   rcu_tasks_kthre  [rcu_tasks_kthre]
+   12     2 root     IW   rcu_tasks_rude_  [rcu_tasks_rude_]
+   13     2 root     IW   rcu_tasks_trace  [rcu_tasks_trace]
+   14     2 root     SW   ksoftirqd/0      [ksoftirqd/0]
+   15     2 root     IW   rcu_preempt      [rcu_preempt]
+   16     2 root     SW   migration/0      [migration/0]
+   17     2 root     IW   kworker/0:1-rcu  [kworker/0:1-rcu]
+   18     2 root     SW   cpuhp/0          [cpuhp/0]
+   20     2 root     SW   kdevtmpfs        [kdevtmpfs]
+   21     2 root     IW<  inet_frag_wq     [inet_frag_wq]
+   22     2 root     SW   kauditd          [kauditd]
+   23     2 root     SW   khungtaskd       [khungtaskd]
+   24     2 root     IW   kworker/u2:1-ev  [kworker/u2:1-ev]
+   25     2 root     SW   oom_reaper       [oom_reaper]
+   26     2 root     IW<  writeback        [writeback]
+   27     2 root     IW   kworker/u2:2     [kworker/u2:2]
+   28     2 root     SW   kcompactd0       [kcompactd0]
+   29     2 root     SWN  ksmd             [ksmd]
+   30     2 root     IW<  kintegrityd      [kintegrityd]
+   31     2 root     IW<  kblockd          [kblockd]
+   32     2 root     IW<  blkcg_punt_bio   [blkcg_punt_bio]
+   33     2 root     IW<  tpm_dev_wq       [tpm_dev_wq]
+   34     2 root     IW<  quota_events_un  [quota_events_un]
+   35     2 root     IW<  kworker/0:1H     [kworker/0:1H]
+   36     2 root     SW   kswapd0          [kswapd0]
+   42     2 root     IW<  kthrotld         [kthrotld]
+   45     2 root     IW   kworker/0:2-eve  [kworker/0:2-eve]
+   47     2 root     IW<  acpi_thermal_pm  [acpi_thermal_pm]
+   48     2 root     IW<  nvme-wq          [nvme-wq]
+   49     2 root     IW<  nvme-reset-wq    [nvme-reset-wq]
+   50     2 root     IW<  nvme-delete-wq   [nvme-delete-wq]
+   51     2 root     IW<  mld              [mld]
+   52     2 root     IW<  ipv6_addrconf    [ipv6_addrconf]
+   57     2 root     IW<  kstrp            [kstrp]
+   61     2 root     IW<  kworker/u3:0     [kworker/u3:0]
+   84     1 root     S    fsn-files        /usr/local/bin/fsn-files
+   86     1 root     S    fsn-second       /usr/local/bin/fsn-second
+   88     1 root     S    fsn-inflight     /usr/local/bin/fsn-inflight
+   90     1 root     S    inotifywait      inotifywait -q -m -r -e modify,creat
+   92     1 root     S    fsn-fanotify     /usr/local/bin/fsn-fanotify
+   94     1 root     S    fsn-guard        /usr/local/bin/fsn-guard
+   96     1 root     S    fsn-opener       /usr/local/bin/fsn-opener /mnt/data/
+   98     1 root     D    fsn-opener       /usr/local/bin/fsn-opener /mnt/data/
+  100     1 root     D    fsn-opener       /usr/local/bin/fsn-opener /mnt/data/
+  102     1 root     R    ps               ps -o pid,ppid,user,stat,comm,args
+TRUTH fd pid=84 comm=fsn-files fd=3 link=anon_inode:inotify
+TRUTH fdinfo pid=84 fd=3 pos:	0
+TRUTH fdinfo pid=84 fd=3 flags:	02004000
+TRUTH fdinfo pid=84 fd=3 mnt_id:	15
+TRUTH fdinfo pid=84 fd=3 ino:	9964
+TRUTH fdinfo pid=84 fd=3 inotify wd:7 ino:27df sdev:14 mask:22 ignored_mask:0 fhandle-bytes:8 fhandle-type:1 f_handle:df27000000000000
+TRUTH fdinfo pid=84 fd=3 inotify wd:4 ino:222 sdev:2 mask:6 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:c7e38e7f2202000000000000
+TRUTH fdinfo pid=84 fd=3 inotify wd:3 ino:221 sdev:2 mask:80000021 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:988beef12102000000000000
+TRUTH fdinfo pid=84 fd=3 inotify wd:2 ino:21e sdev:2 mask:40003c0 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:48a569851e02000000000000
+TRUTH fdinfo pid=84 fd=3 inotify wd:1 ino:183 sdev:2 mask:e ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:991468c78301000000000000
+TRUTH fdinfoend pid=84 fd=3
+TRUTH fd pid=86 comm=fsn-second fd=3 link=anon_inode:inotify
+TRUTH fdinfo pid=86 fd=3 pos:	0
+TRUTH fdinfo pid=86 fd=3 flags:	02000000
+TRUTH fdinfo pid=86 fd=3 mnt_id:	15
+TRUTH fdinfo pid=86 fd=3 ino:	9964
+TRUTH fdinfo pid=86 fd=3 inotify wd:2 ino:178 sdev:2 mask:300 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:ffc53d7d7801000000000000
+TRUTH fdinfo pid=86 fd=3 inotify wd:1 ino:21e sdev:2 mask:fff ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:48a569851e02000000000000
+TRUTH fdinfoend pid=86 fd=3
+TRUTH fd pid=90 comm=inotifywait fd=3 link=anon_inode:inotify
+TRUTH fdinfo pid=90 fd=3 pos:	0
+TRUTH fdinfo pid=90 fd=3 flags:	00
+TRUTH fdinfo pid=90 fd=3 mnt_id:	15
+TRUTH fdinfo pid=90 fd=3 ino:	9964
+TRUTH fdinfo pid=90 fd=3 inotify wd:1f ino:178 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:ffc53d7d7801000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:1e ino:17a sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:69706bc87a01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:1d ino:17d sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:2ab80fda7d01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:1c ino:181 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:50e4755c8101000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:1b ino:18a sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:0ce7f2b58a01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:1a ino:18b sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:86cf59f78b01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:19 ino:18c sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:1bcef0618c01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:18 ino:18d sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:d4f44d8b8d01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:17 ino:18e sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:4b4a3c9f8e01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:16 ino:18f sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:3720f9368f01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:15 ino:190 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:8d601eab9001000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:14 ino:194 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:1849210c9401000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:13 ino:195 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:5f7295e19501000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:12 ino:196 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:c99ca4b89601000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:11 ino:19a sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:3c2fd16c9a01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:10 ino:19f sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:32279d549f01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:f ino:1a1 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:8232cff0a101000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:e ino:1a2 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:04993e8aa201000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:d ino:1a3 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:45cc1592a301000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:c ino:1a4 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:783b83b2a401000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:b ino:1a6 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:034f5c52a601000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:a ino:1a7 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:8b0d4c69a701000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:9 ino:1a8 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:3c38b5f9a801000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:8 ino:1a9 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:532a83e6a901000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:7 ino:1ac sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:38e41465ac01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:6 ino:1ae sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:8d51d67aae01000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:5 ino:1b0 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:1575bf19b001000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:4 ino:1b7 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:40ec0598b701000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:3 ino:1b9 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:6b41dc8eb901000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:2 ino:1c0 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:8d26d598c001000000000000
+TRUTH fdinfo pid=90 fd=3 inotify wd:1 ino:1c4 sdev:2 mask:3c2 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:412a3003c401000000000000
+TRUTH fdinfoend pid=90 fd=3
+TRUTH fd pid=92 comm=fsn-fanotify fd=3 link=anon_inode:[fanotify]
+TRUTH fdinfo pid=92 fd=3 pos:	0
+TRUTH fdinfo pid=92 fd=3 flags:	02004002
+TRUTH fdinfo pid=92 fd=3 mnt_id:	15
+TRUTH fdinfo pid=92 fd=3 ino:	9964
+TRUTH fdinfo pid=92 fd=3 fanotify flags:3 event-flags:8000
+TRUTH fdinfo pid=92 fd=3 fanotify ino:3 sdev:16 mflags:40 mask:0 ignored_mask:20 fhandle-bytes:c fhandle-type:1 f_handle:516c29460300000000000000
+TRUTH fdinfo pid=92 fd=3 fanotify sdev:16 mflags:0 mask:2 ignored_mask:0
+TRUTH fdinfo pid=92 fd=3 fanotify mnt_id:19 mflags:0 mask:28 ignored_mask:0
+TRUTH fdinfoend pid=92 fd=3
+TRUTH fd pid=94 comm=fsn-guard fd=3 link=anon_inode:[fanotify]
+TRUTH fdinfo pid=94 fd=3 pos:	0
+TRUTH fdinfo pid=94 fd=3 flags:	02000002
+TRUTH fdinfo pid=94 fd=3 mnt_id:	15
+TRUTH fdinfo pid=94 fd=3 ino:	9964
+TRUTH fdinfo pid=94 fd=3 fanotify flags:5 event-flags:8000
+TRUTH fdinfo pid=94 fd=3 fanotify ino:5 sdev:16 mflags:0 mask:10000 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:d60e37800500000000000000
+TRUTH fdinfo pid=94 fd=3 fanotify ino:4 sdev:16 mflags:0 mask:10000 ignored_mask:0 fhandle-bytes:c fhandle-type:1 f_handle:a8537ee90400000000000000
+TRUTH fdinfoend pid=94 fd=3
+TRUTH stat ino=387 dev=2 path=/etc/passwd
+TRUTH stat ino=376 dev=2 path=/etc
+TRUTH stat ino=542 dev=2 path=/srv/watched
+TRUTH stat ino=545 dev=2 path=/srv/watched/once
+TRUTH stat ino=546 dev=2 path=/srv/watched/notes
+TRUTH stat ino=547 dev=2 path=/srv/watched/removed
+TRUTH stat ino=543 dev=2 path=/srv/inflight
+TRUTH stat ino=10207 dev=14 path=/proc/sys/kernel/hostname
+TRUTH stat ino=1 dev=16 path=/mnt/data
+TRUTH stat ino=2 dev=16 path=/mnt/data/app.log
+TRUTH stat ino=3 dev=16 path=/mnt/data/quiet.log
+TRUTH stat ino=4 dev=16 path=/mnt/data/guarded
+TRUTH stat ino=5 dev=16 path=/mnt/data/held
+TRUTH etcdir ino=376 dev=2 path=/etc
+TRUTH etcdir ino=452 dev=2 path=/etc/profile.d
+TRUTH etcdir ino=448 dev=2 path=/etc/sysctl.d
+TRUTH etcdir ino=441 dev=2 path=/etc/modprobe.d
+TRUTH etcdir ino=430 dev=2 path=/etc/apk
+TRUTH etcdir ino=439 dev=2 path=/etc/apk/protected_paths.d
+TRUTH etcdir ino=432 dev=2 path=/etc/apk/keys
+TRUTH etcdir ino=428 dev=2 path=/etc/udhcpc
+TRUTH etcdir ino=425 dev=2 path=/etc/secfixes.d
+TRUTH etcdir ino=417 dev=2 path=/etc/network
+TRUTH etcdir ino=424 dev=2 path=/etc/network/if-down.d
+TRUTH etcdir ino=423 dev=2 path=/etc/network/if-pre-down.d
+TRUTH etcdir ino=422 dev=2 path=/etc/network/if-pre-up.d
+TRUTH etcdir ino=420 dev=2 path=/etc/network/if-up.d
+TRUTH etcdir ino=419 dev=2 path=/etc/network/if-post-up.d
+TRUTH etcdir ino=418 dev=2 path=/etc/network/if-post-down.d
+TRUTH etcdir ino=415 dev=2 path=/etc/crontabs
+TRUTH etcdir ino=410 dev=2 path=/etc/logrotate.d
+TRUTH etcdir ino=406 dev=2 path=/etc/ssl1.1
+TRUTH etcdir ino=405 dev=2 path=/etc/opt
+TRUTH etcdir ino=404 dev=2 path=/etc/modules-load.d
+TRUTH etcdir ino=400 dev=2 path=/etc/busybox-paths.d
+TRUTH etcdir ino=394 dev=2 path=/etc/periodic
+TRUTH etcdir ino=399 dev=2 path=/etc/periodic/monthly
+TRUTH etcdir ino=398 dev=2 path=/etc/periodic/daily
+TRUTH etcdir ino=397 dev=2 path=/etc/periodic/15min
+TRUTH etcdir ino=396 dev=2 path=/etc/periodic/weekly
+TRUTH etcdir ino=395 dev=2 path=/etc/periodic/hourly
+TRUTH etcdir ino=378 dev=2 path=/etc/ssl
+TRUTH etcdir ino=385 dev=2 path=/etc/ssl/certs
+TRUTH etcdir ino=381 dev=2 path=/etc/ssl/private
+TRUTH mountinfo 1 1 0:2 / / rw - rootfs rootfs rw,size=234448k,nr_inodes=58612,inode64
+TRUTH mountinfo 22 1 0:20 / /proc rw,relatime - proc proc rw
+TRUTH mountinfo 23 1 0:21 / /sys rw,relatime - sysfs sys rw
+TRUTH mountinfo 24 1 0:5 / /dev rw,relatime - devtmpfs dev rw,size=234448k,nr_inodes=58612,mode=755,inode64
+TRUTH mountinfo 25 1 0:22 / /mnt/data rw,relatime - tmpfs data rw,size=4096k,inode64
+TRUTH state pid=100 State: D (disk sleep)
+TRUTH state pid=96 State: S (sleeping)
+TRUTH state pid=98 State: D (disk sleep)
+GUEST_READY_FOR_DUMP
